@@ -97,6 +97,7 @@ public class PlayerEntityMixin implements Intimidating {
         float playerHPCoeff = (float) (playerEntity.getHealth() / 20.0);
         float enchantmentCoeff = (float) 1.0;
 
+        //The following code handles enchantments
         ItemEnchantmentsComponent headEnchants = EnchantmentHelper.getEnchantments(headStack);
 
         for (RegistryEntry<Enchantment> entry : headEnchants.getEnchantments()) {
@@ -121,8 +122,7 @@ public class PlayerEntityMixin implements Intimidating {
             if (entry.getKey().get().equals(Enchantments.PROTECTION)) enchantmentCoeff += (float) ((float) EnchantmentHelper.getLevel(entry, feetStack) / 16.0);
         }
 
+        //Set the player's final intimidationFactor
         this.intimidationFactor = intimidationFactor * playerHPCoeff * enchantmentCoeff;
-
-        if (playerEntity.getEntityWorld().getTime() % 20 == 0) IntimidationMod.LOGGER.info("Player intimidation level is " + this.intimidationFactor);
     }
 }

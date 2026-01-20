@@ -24,7 +24,8 @@ public class BowAttackGoalMixin {
 
         boolean playerIsIntimidating = false;
 
-        if (actor.getTarget() instanceof PlayerEntity player) playerIsIntimidating = ((Intimidating) player).getIntimidationFactor() > 15;
+        //All mobs that use a bow have an intimidation tolerance of 20
+        if (actor.getTarget() instanceof PlayerEntity player) playerIsIntimidating = ((Intimidating) player).getIntimidationFactor() > 20;
 
         return original && !playerIsIntimidating;
     }

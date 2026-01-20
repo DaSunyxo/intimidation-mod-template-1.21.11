@@ -29,18 +29,22 @@ public class MeleeAttackGoalMixin {
 
         boolean isPlayerIntimidating;
 
+        //Bosses, creepers, ravagers, and wardens are never intimidated
         if (mob instanceof WitherEntity
                 || mob instanceof ElderGuardianEntity
                 || mob instanceof CreeperEntity
                 || mob instanceof RavagerEntity
                 || mob instanceof WardenEntity) return original;
 
+        //Piglin brutes and endermen have a higher intimidation tolerance
         if (mob instanceof PiglinBruteEntity
                 || mob instanceof EndermanEntity) isPlayerIntimidating = ((Intimidating) player).getIntimidationFactor() >= 24;
 
-        else isPlayerIntimidating = ((Intimidating) player).getIntimidationFactor() > 15;
+        //All other mobs with melee attacks have an intimidation tolerance of 20, equivalent to a diamond chestplate,
+        //diamond leggings, and diamond boots/helmet
+        else isPlayerIntimidating = ((Intimidating) player).getIntimidationFactor() > 20;
 
-        return original && isPlayerIntimidating;
+        return original && !isPlayerIntimidating;
     }
 
 }
